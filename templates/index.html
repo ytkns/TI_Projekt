@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Repertuar – Kino{% endblock %}
+
+{% block content %}
+<h1>Repertuar</h1>
+
+<div class="movies">
+  {% for movie in movies %}
+  <article class="movie-card">
+    <h2>{{ movie.title }}</h2>
+    <p>{{ movie.description }}</p>
+    <p class="meta">{{ movie.duration_min }} min</p>
+  </article>
+  {% else %}
+  <p>Brak filmów w repertuarze.</p>
+  {% endfor %}
+</div>
+{% endblock %}
