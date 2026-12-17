@@ -21,4 +21,18 @@ class Model
         $sth->execute();
         return $sth->fetchAll();
     }
+
+    public function listScreenings()
+    {
+        $sth = $this->db->prepare(
+            'SELECT s.id, s.start_time, s.price, m.title, h.name AS hall_name
+            FROM screenings s
+            JOIN movies m ON m.id = s.movie_id
+            JOIN halls  h ON h.id = s.hall_id
+            WHERE s.start_time > NOW()
+            ORDER BY s.start_time'
+        );
+        $sth->execute();
+        return $sth->fetchAll();
+    }
 }

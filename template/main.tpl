@@ -9,13 +9,16 @@
 </head>
 <body>
   <header class="site-header">Absolute Cinema</header>
+
   <div class="layout">
     <nav class="sidebar"><?php echo $menu; ?></nav>
+
     <main id="content">
       <h1><?php echo $this->e($header); ?></h1>
       <?php echo $content; ?>
     </main>
   </div>
+
   <footer>Techniki internetowe &copy; 2026</footer>
 </body>
 </html>

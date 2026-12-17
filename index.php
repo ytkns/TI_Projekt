@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 use appl\Controller;
 
 function my_autoloader($class_name)
@@ -14,6 +16,7 @@ spl_autoload_register('my_autoloader');
 
 $controllers = [
     'Kino' => 'kino\Kino',
+    'Auth' => 'auth\Auth',
 ];
 
 try {

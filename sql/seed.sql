@@ -8,7 +8,7 @@ INSERT INTO movies (title, description, duration_min) VALUES
     ('Matrix', 'Haker odkrywa, że rzeczywistość jest symulacją.', 136);
 
 INSERT INTO screenings (movie_id, hall_id, start_time, price) VALUES
-    (1, 1, NOW() + INTERVAL '1 day', 25.00),
-    (1, 2, NOW() + INTERVAL '2 days', 25.00),
-    (2, 1, NOW() + INTERVAL '2 days', 28.00),
-    (3, 2, NOW() + INTERVAL '3 days', 22.00);
+    ((SELECT id FROM movies WHERE title = 'Incepcja'),     (SELECT id FROM halls WHERE name = 'Sala 1'), NOW() + INTERVAL '1 day',  25.00),
+    ((SELECT id FROM movies WHERE title = 'Incepcja'),     (SELECT id FROM halls WHERE name = 'Sala 2'), NOW() + INTERVAL '2 days', 25.00),
+    ((SELECT id FROM movies WHERE title = 'Interstellar'), (SELECT id FROM halls WHERE name = 'Sala 1'), NOW() + INTERVAL '2 days', 28.00),
+    ((SELECT id FROM movies WHERE title = 'Matrix'),       (SELECT id FROM halls WHERE name = 'Sala 2'), NOW() + INTERVAL '3 days', 22.00);

@@ -23,8 +23,8 @@ class Kino extends Controller
     {
         parent::__construct();
         $this->layout = new View('main');
-        $this->layout->css   = $this->css;
-        $this->layout->menu  = $this->menu;
+        $this->layout->css = $this->css;
+        $this->layout->menu = $this->menu;
         $this->layout->title = 'Kino';
         $this->model = new Model();
     }
@@ -35,4 +35,13 @@ class Kino extends Controller
         $view->data = $this->model->listMovies();
         return $this->page('Repertuar', $view);
     }
+
+    function screenings() 
+    {
+        $view = new View('screenings');
+        $view->data = $this->model->listScreenings();
+        return $this->page('Seanse', $view);
+    }
+
+
 }

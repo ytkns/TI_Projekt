@@ -1,6 +1,6 @@
 document.querySelector('.sidebar').addEventListener('click', function (e) {
     const link = e.target.closest('a');
-    if (!link) return;
+    if (!link || link.hasAttribute('data-full')) return;
 
     e.preventDefault();
     loadContent(link.href, true);
