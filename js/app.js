@@ -26,3 +26,25 @@ function loadContent(url, pushHistory) {
       document.getElementById('content').innerHTML = '<p>Nie udało się załadować strony.</p>';
     });
 }
+
+document.getElementById('content').addEventListener('click', function (e) {
+  const seat = e.target.closest('.seat');
+  if (!seat || seat.disabled) return;
+
+  seat.classList.toggle('selected');
+  updateSummary();
+});
+
+function updateSummary() {
+  const map = document.getElementById('seat-map');
+  const summary = document.getElementById('seat-summary');
+  if (!map || !summary) return;
+
+  const count = map.querySelectorAll('.seat.selected').length;
+  if (count === 0) {
+    summary.textContent = 'Nie wybrano miejsc.';
+    return;
+  }
+  const total = (count * parseFloat(map.dataset.price)).toFixed(2).replace('.', ',');
+  summary.textContent = 'Wybrane miejsca: ' + count + ', razem: ' + total + ' zł';
+}

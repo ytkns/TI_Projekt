@@ -35,4 +35,29 @@ class Model
         $sth->execute();
         return $sth->fetchAll();
     }
+
+    public function getScreenings($id)
+    {
+        $sth = $this->db->prepare(
+            'SELECT s.id, s.start_time, s.price, m.title, h.name AS hall_name,
+                    h.num_rows, h.seats_per_row
+             FROM screenings s 
+             JOIN movies m ON m.id = s.movie_id
+             JOIN halls h ON h.id = s.hall_id
+             WHERE s.id = :id' 
+        );
+
+        $sth->execute([':id' => $id]);
+        return $sth->fetch();
+    }
+
+    public function getTakenSeats($screeningId) 
+    {
+        $sth = $this->db->prepare(
+            'SELECT seat_row, seat_number FROM reservation_seats 
+             WHERE screening_id = :id'
+        );
+        $sth->execute([':id' => $screeningId]);
+        return $sth->fetchAll();
+    }
 }
