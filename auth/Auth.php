@@ -6,27 +6,12 @@ use appl\{View, Controller};
 
 class Auth extends Controller
 {
-    protected $layout;
     protected $model;
 
     function __construct()
     {
         parent::__construct();
-        $this->layout = new View('main');
-        $this->layout->css   = $this->css;
-        $this->layout->menu  = $this->menu;
-        $this->layout->title = 'Kino';
         $this->model = new Model();
-    }
-
-    protected function page($header, $view)
-    {
-        if (isset($_GET['partial'])) {
-            return '<h1>' . htmlspecialchars($header, ENT_QUOTES, 'UTF-8') . '</h1>' . $view;
-        }
-        $this->layout->header  = $header;
-        $this->layout->content = $view;
-        return $this->layout;
     }
 
     function register()

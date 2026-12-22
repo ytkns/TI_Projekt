@@ -6,26 +6,11 @@ use appl\{View, Controller};
 
 class Kino extends Controller
 {
-    protected $layout;
     protected $model;
-
-    protected function page($header, $view)
-    {
-        if (isset($_GET['partial'])) {
-            return '<h1>' . htmlspecialchars($header, ENT_QUOTES, 'UTF-8') . '</h1>' . $view;
-        }
-        $this->layout->header  = $header;
-        $this->layout->content = $view;
-        return $this->layout;
-    }
 
     function __construct()
     {
         parent::__construct();
-        $this->layout = new View('main');
-        $this->layout->css = $this->css;
-        $this->layout->menu = $this->menu;
-        $this->layout->title = 'Kino';
         $this->model = new Model();
     }
 
@@ -35,6 +20,20 @@ class Kino extends Controller
         $view->data = $this->model->listMovies();
         return $this->page('Repertuar', $view);
     }
+
+    function movie()
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        $movie = $this->model->getMovie($id);
+        if (!$movie)
+            Controller::http404();
+
+        $view = new View('movie');
+        $view->movie = $movie;
+        $view->data = $this->model->listScreeningsByMovie($id);
+        return $this->page($movie['title'], $view);
+    }
+    
 
     function screenings() 
     {

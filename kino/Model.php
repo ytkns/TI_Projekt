@@ -36,6 +36,28 @@ class Model
         return $sth->fetchAll();
     }
 
+    public function listScreeningsByMovie($movieId)
+    {
+        $sth = $this->db->prepare(
+            'SELECT s.id, s.start_time, s.price, h.name AS hall_name
+            FROM screenings s
+            JOIN halls h ON h.id = s.hall_id
+            WHERE s.movie_id = :id AND s.start_time > NOW()
+            ORDER BY s.start_time'
+        );
+        $sth->execute([':id' => $movieId]);
+        return $sth->fetchAll();
+    }
+
+    public function getMovie($id)
+    {
+        $sth = $this->db->prepare(
+            'SELECT id, title, description, duration_min FROM movies WHERE id = :id'
+        );
+        $sth->execute([':id' => $id]);
+        return $sth->fetch();
+    }
+
     public function getScreenings($id)
     {
         $sth = $this->db->prepare(

@@ -158,5 +158,7 @@ footer {
 .seat:hover:not(:disabled) { background: #388e3c; }
 .seat.selected { background: #f5a623; }
 .seat.taken    { background: #bbb; cursor: not-allowed; }
+.movie-card h2 a { color: inherit; text-decoration: none; }
+.movie-card h2 a:hover { text-decoration: underline; }
 
 #seat-summary { margin-top: 1rem; font-weight: bold; }
