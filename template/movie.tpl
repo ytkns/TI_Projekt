@@ -26,4 +26,4 @@
 </table>
 <?php else: ?>
     <p>Brak nadchodzących seansów tego filmu.</p>
-<php endif; ?>
+<?php endif; ?>

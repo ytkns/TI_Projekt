@@ -17,6 +17,7 @@ spl_autoload_register('my_autoloader');
 $controllers = [
     'Kino' => 'kino\Kino',
     'Auth' => 'auth\Auth',
+    'Admin' => 'admin\Admin',
 ];
 
 try {

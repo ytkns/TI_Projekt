@@ -6,6 +6,13 @@ document.querySelector('.sidebar').addEventListener('click', function (e) {
     loadContent(link.href, true);
     });
 
+document.addEventListener('submit', function (e) {
+  const form = e.target;
+  if (form.dataset.confirm && !confirm(form.dataset.confirm)) {
+    e.preventDefault();
+  }
+});
+
 window.addEventListener('popstate', function () {
     loadContent(location.href, false);
     });

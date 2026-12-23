@@ -20,6 +20,8 @@ main {
   padding: 1.5rem 2rem;
 }
 
+main h2 { margin-top: 2rem; }
+
 body {
   font-family: system-ui, sans-serif;
   margin: 0;
@@ -94,10 +96,18 @@ body {
   cursor: pointer;
 }
 
+.auth-form select {
+  padding: 0.5rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
 .errors {
   color: #b00020;
   padding-left: 1.2rem;
 }
+
+.success { color: #1b7a2f; font-weight: bold; }
 
 .sidebar .user {
   color: #aaa;
