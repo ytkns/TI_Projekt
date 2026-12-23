@@ -102,10 +102,21 @@ body {
   border-radius: 4px;
 }
 
-.errors {
-  color: #b00020;
-  padding-left: 1.2rem;
+.btn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #2a2a45;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
 }
+
+.btn:disabled { background: #999; cursor: not-allowed; }
+
+.error-text { color: #b00020; font-weight: bold; }
+
+.errors { color: #b00020; padding-left: 1.2rem; }
 
 .success { color: #1b7a2f; font-weight: bold; }
 

@@ -13,6 +13,39 @@ class Model
         $this->db = Db::get();
     }
 
+    public function createReservation($userId, $screeningId, array $seats)
+    {
+        $this->db->beginTransaction();
+        try {
+            $sth = $this->db->prepare(
+                'INSERT INTO reservations (user_id, screening_id) VALUES (:user, :screening) RETURNING id'
+            );
+            $sth->execute([':user' => $userId, ':screening' => $screeningId]);
+            $reservationId = $sth->fetchColumn();
+
+            $ins = $this->db->prepare(
+                'INSERT INTO reservation_seats (reservation_id, screening_id, seat_row, seat_number)
+                 VALUES (:res, :screening, :row, :num)'
+            );
+
+            foreach ($seats as $seat) {
+                $ins->execute([
+                    ':res'       => $reservationId,
+                    ':screening' => $screeningId,
+                    ':row'       => $seat[0],
+                    ':num'       => $seat[1],
+                ]);
+            }
+
+            $this->db->commit();
+            return $reservationId;
+            
+        } catch (\Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
     public function listMovies()
     {
         $sth = $this->db->prepare(

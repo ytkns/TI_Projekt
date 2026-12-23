@@ -27,3 +27,10 @@
 </div>
 
 <p id="seat-summary">Nie wybrano miejsc.</p>
+
+<?php if ($user): ?>
+<button type="button" id="reserve-btn" class="btn" disabled>Zarezerwuj</button>
+<?php else: ?>
+<p>Aby zarezerwować miejsca, <a href="index.php?sub=Auth&amp;action=login">zaloguj się</a>.</p>
+<?php endif; ?>
+<p id="reserve-msg" role="status"></p>
